@@ -35,6 +35,7 @@ concurrency:
 jobs:
 
   verify:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -74,6 +75,7 @@ jobs:
         run: python tools/verify_evidence_chain.py
 
   tests:
+    timeout-minutes: 30
     # Runs the pytest suite the README documents. Until this job existed the
     # workflow only recomputed the evidence bundle -- `python -m pytest -q`
     # had no CI coverage, and a fresh clone following the README hit
@@ -94,6 +96,7 @@ jobs:
         run: python -m pytest -q
 
   mutation-control:
+    timeout-minutes: 30
     # Proves the artifact-hash check can fail. It perturbs a file the gate actually
     # hashes, so a green mutation control cannot be a no-op.
     runs-on: ubuntu-latest
@@ -157,6 +160,7 @@ jobs:
           echo 'OK: the gate rejected the corrupted artifact'
 
   secret-scan:
+    timeout-minutes: 30
     # .gitleaks.toml and .pre-commit-config.yaml are present, but a pre-commit
     # hook is opt-in, missing from a fresh clone (.git/hooks holds only *.sample),
     # bypassable with `git commit --no-verify`, and only ever inspects staged
