@@ -6,6 +6,7 @@ RED→GREEN + 两向变异反证：
 - adapter_sha 与盘上字节不符时 fail-closed（变异反证：这道闸会红）；
 - UNSTABLE 边界必须写进 not_claimed（禁止单口径宣称能力）。
 """
+
 from __future__ import annotations
 
 import json
@@ -20,6 +21,13 @@ from evokit.lever_selector import run_interleaved_loop, validate_weight_receipt 
 
 ABILITY_SHA = "b5e8ff39193247ce8e61f3b18724e13ff1dd8102506c8983959836086a089db9"
 
+import pytest  # noqa: E402
+
+pytestmark = pytest.mark.skipif(
+    not ab.ADAPTER.exists(),
+    reason="ability-B adapter artifact is cloud-only, not distributed in the repo",
+)
+
 
 def _prereg():
     return json.loads(ab.PARSER_SENSITIVITY.read_text(encoding="utf-8"))["per_parser"]["last_int"]
@@ -30,9 +38,11 @@ def test_evaluate_uses_real_ability_b_accuracy_not_injected_scores():
     payload = ab.build_report()
     scores = [r["score"] for r in payload["loop"]["rounds"]]
     prereg = _prereg()
-    assert scores[0] == prereg["sft_accuracy"]   # 0.4333
-    assert scores[1] == prereg["dpo_accuracy"]   # 0.5667
-    assert 0.86 not in scores and 0.93 not in scores, "必须从真实 ground-truth 读数，不可注入合成分数"
+    assert scores[0] == prereg["sft_accuracy"]  # 0.4333
+    assert scores[1] == prereg["dpo_accuracy"]  # 0.5667
+    assert 0.86 not in scores and 0.93 not in scores, (
+        "必须从真实 ground-truth 读数，不可注入合成分数"
+    )
     assert payload["loop"]["final_score"] == prereg["dpo_accuracy"]
 
 
@@ -71,9 +81,16 @@ def test_sha_mismatch_on_disk_fails_closed(tmp_path):
     后者会被 validate_weight_receipt 放行，闸就成了装饰（本测试抓过这个真 bug）。
     """
     bad_receipt = tmp_path / "bad_receipt.json"
-    bad_receipt.write_text(json.dumps({
-        "adapter_sha256": "f" * 64, "verifier_id": ab.VERIFIER, "steps": 50,
-    }), encoding="utf-8")
+    bad_receipt.write_text(
+        json.dumps(
+            {
+                "adapter_sha256": "f" * 64,
+                "verifier_id": ab.VERIFIER,
+                "steps": 50,
+            }
+        ),
+        encoding="utf-8",
+    )
     updater = ab._AbilityWeightUpdater(bad_receipt, ab.ADAPTER, ab.VERIFIER)
     raw = updater.apply({"lever": "weight"})
     assert raw is None, "产物身份不符时必须返回非 mapping，不能返回假 sha"
@@ -84,6 +101,7 @@ def test_sha_mismatch_on_disk_fails_closed(tmp_path):
 
 def test_verifier_drift_stops_loop():
     """第二向反证：evaluate 回报的 verifier 不一致必须停机。"""
+
     def diagnose(i):
         return ab.FailureProfile(10, 0)
 
@@ -94,8 +112,12 @@ def test_verifier_drift_stops_loop():
         return {"verifier_id": "wrong-verifier", "score": 0.5}
 
     report = run_interleaved_loop(
-        rounds=1, diagnose=diagnose, propose_harness=propose,
-        propose_weight=propose, evaluate=bad_evaluate, verifier_id=ab.VERIFIER,
+        rounds=1,
+        diagnose=diagnose,
+        propose_harness=propose,
+        propose_weight=propose,
+        evaluate=bad_evaluate,
+        verifier_id=ab.VERIFIER,
     )
     assert report["stopped_reason"] == "verifier_drift"
     assert report["accepted"] == []
