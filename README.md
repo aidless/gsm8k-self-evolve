@@ -44,7 +44,7 @@ any checkout instead of only on the machine that produced it.
 pip install -r requirements.txt
 python tools/verify_evidence_chain.py    # 5-check chain; all 5 pass on HEAD
 python tools/verify_question_provenance.py
-python -m pytest -q                      # 171 tests total: all 171 pass on a git checkout with a live Ollama (2026-11-03); offline = 169 passed, 1 skipped (needs Ollama), 1 needs git metadata
+python -m pytest -q                      # 256 tests collected; fresh clone without the cloud-only adapter artifacts: 243 passed, 13 skipped (8 lever-loop tests self-skip when adapter weights are absent, 1 registry test needs a .git checkout; measured 2026-12-11). With the adapters + Ollama present those tests run for real.
 python scripts/audit_gate_rules.py        # recomputes all 340 round-5 figures from pool rows
 python tools/check_publish.py             # publication gate
 ```
@@ -123,7 +123,7 @@ Key IDs: stable version `eecacc0312d7` · bundle `step-calc@ad35903f5cb4`
 git clone https://github.com/aidless/gsm8k-self-evolve && cd gsm8k-self-evolve
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.lock   # 钉死的 cryptography + pytest（requirements.txt 里仍是区间约束）
-python3 -m pytest -q              # 完整 git clone：170 passed, 1 skipped（2026-11-08 实测）；浅克隆下 git-metadata 用例也跳过 → 169 passed, 2 skipped
+python3 -m pytest -q              # 无云端 adapter 工件的 fresh clone：243 passed, 13 skipped（2026-12-11 实测于 tarball 解包；git clone 下 registry 用例真跑，skipped 相应减少）
 ```
 
 One command for everything the README claims (install, evidence chain, tests,
@@ -138,7 +138,7 @@ Expected tail of `make repro` (this is the real output, not an illustration):
 ```text
 ALL CHECKS PASSED: step-calc@ad35903f5cb4 (step-calc stable, held-out 200, p=1.0844e-06)
 PUBLISH GATE PASS: shippable set clean
-169 passed, 2 skipped
+243 passed, 13 skipped
 wrote figures/heldout_accuracy.png and figures/HELDOUT.md
 ```
 
