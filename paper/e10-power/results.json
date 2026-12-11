@@ -1,0 +1,1253 @@
+{
+  "audit": "gsm8k-self-evolve E10-template power audit",
+  "generated_by": "scripts/power_audit.py",
+  "mean_var_corpus": 0.18160416666666668,
+  "mean_var_source": {
+    "source": "agent-eval-lab/experiments/e10-two-lines-audit/data/e2_reference/results.json",
+    "field": "sample_size_table_corpus[0].mean_var_corpus",
+    "source_sha256": "0f45e8db885b369ef6cf0b607dfe3b6936ff823e0fcb4f64ac3bd0a80c8efd9d",
+    "crosscheck_n45_mde80_pp": 25.169551829527453,
+    "crosscheck_tolerance_pp": 1e-09
+  },
+  "protocol": {
+    "mde80": "SE_diff=sqrt(2*mean_var/n); MDE80=(z0.975+z0.80)*SE_diff; z0.975=1.959963984540054, z0.80=0.8416212335729143",
+    "cluster_ci": "paired percentile bootstrap, unit=question, n_boot=2000, seed=20261211",
+    "decision_rule": "|diff| > MDE80 and paired_evidence != none => SUPPORTED; else UNDERPOWERED; no same-set carrier => NOT_AUDITABLE"
+  },
+  "claims": [
+    {
+      "id": "G01",
+      "title": "Round2盲留出合并200: step-calc vs concise-reason",
+      "direction": "step-calc - concise-reason",
+      "a_passed": 156,
+      "b_passed": 185,
+      "n": 200,
+      "diff_pp": 14.5,
+      "mde80_pp": 11.938966720044721,
+      "n_required_mde80_le_diff": 136,
+      "paired_ci_95_pp": null,
+      "paired_ci_basis": "不可算：无逐题行",
+      "paired_evidence": "discordant_counts_only",
+      "discordant": {
+        "b_only": 33,
+        "a_only": 4
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 14.50pp > MDE80 11.94pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [
+        "batch2 未落盘逐题行，合并集只能报 discordant 计数，不能算 cluster CI"
+      ],
+      "source_refs": [
+        "paper/RESULTS.md §1",
+        "signed/bundle.json heldout_evidence",
+        "README.md Result节"
+      ]
+    },
+    {
+      "id": "G02",
+      "title": "旧headline跨集对比: direct(held40 5/40) -> step-calc(merged200 185/200)",
+      "direction": "step-calc - direct",
+      "a_passed": 5,
+      "b_passed": 185,
+      "n": null,
+      "diff_pp": null,
+      "mde80_pp": null,
+      "n_required_mde80_le_diff": null,
+      "paired_ci_95_pp": null,
+      "paired_ci_basis": "不适用：币种不匹配（置换零池 FPR，非任务准确率对比）",
+      "paired_evidence": "none",
+      "discordant": {
+        "b_only": 33,
+        "a_only": 4
+      },
+      "flip": "未测",
+      "verdict": "NOT_AUDITABLE",
+      "verdict_reason": "跨集对比：两端点分属 held40（n=40）与 merged200（n=200），无同集合同 n 的对比载体；跨集相减不可判（源 RESULTS.md §4 溯源注记）。",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §4 C12溯源注记(源文件自述两端点来自不同集合)",
+        "results/heldout-result.json",
+        "signed/bundle.json"
+      ]
+    },
+    {
+      "id": "G03",
+      "title": "Round2 batch1 held40: step-calc vs concise-reason",
+      "direction": "step_calc - concise_reason",
+      "a_passed": 35,
+      "b_passed": 38,
+      "n": 40,
+      "diff_pp": 7.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 507,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 7.5,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 17.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 3,
+        "both_same": 37
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 7.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [
+        "G01 合并 200 的 batch1 子集；与 G01/G04 不独立"
+      ],
+      "source_refs": [
+        "results/heldout-round2-result.json"
+      ]
+    },
+    {
+      "id": "G04",
+      "title": "Round2 batch2 held160: step-calc vs concise-reason",
+      "direction": "step_calc - concise_reason",
+      "a_passed": 121,
+      "b_passed": 147,
+      "n": 160,
+      "diff_pp": 16.25,
+      "mde80_pp": 13.348170583563851,
+      "n_required_mde80_le_diff": 108,
+      "paired_ci_95_pp": null,
+      "paired_ci_basis": "不可算：无逐题行",
+      "paired_evidence": "discordant_counts_only",
+      "discordant": {
+        "b_only": 30,
+        "a_only": 4
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 16.25pp > MDE80 13.35pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [
+        "batch2 逐题行未落盘，只有权威 paired 计数，不能算 cluster CI"
+      ],
+      "source_refs": [
+        "results/heldout-batch2-result.json",
+        "README.md Honest semantics"
+      ]
+    },
+    {
+      "id": "G05",
+      "title": "Round3 held40: reflect-retry vs step-calc(incumbent)",
+      "direction": "reflect_retry - step_calc",
+      "a_passed": 36,
+      "b_passed": 36,
+      "n": 40,
+      "diff_pp": 0.0,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": null,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 0.0,
+        "ci_low_pp": -7.5,
+        "ci_high_pp": 7.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 1,
+        "b_only": 1,
+        "both_same": 38
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 0.00pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §2",
+        "results/rounds/round3/heldout40-round3.json"
+      ]
+    },
+    {
+      "id": "G06",
+      "title": "Round3 held40: textgrad-prompt vs step-calc(incumbent)",
+      "direction": "textgrad - step_calc",
+      "a_passed": 36,
+      "b_passed": 37,
+      "n": 40,
+      "diff_pp": 2.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4562,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 2.5,
+        "ci_low_pp": -5.0,
+        "ci_high_pp": 12.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 1,
+        "b_only": 2,
+        "both_same": 37
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 2.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §2",
+        "results/rounds/round3/heldout40-round3.json"
+      ]
+    },
+    {
+      "id": "G07",
+      "title": "TrackA merged200: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 184,
+      "b_passed": 186,
+      "n": 200,
+      "diff_pp": 1.0,
+      "mde80_pp": 11.938966720044721,
+      "n_required_mde80_le_diff": 28508,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 1.0,
+        "ci_low_pp": -3.0,
+        "ci_high_pp": 5.0,
+        "n_tasks": 200,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 7,
+        "b_only": 9,
+        "both_same": 184
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 1.00pp 未超过 MDE80 11.94pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3"
+      ]
+    },
+    {
+      "id": "G08",
+      "title": "TrackA merged200: few-shot vs step-calc",
+      "direction": "few-shot - step-calc",
+      "a_passed": 184,
+      "b_passed": 179,
+      "n": 200,
+      "diff_pp": -2.5,
+      "mde80_pp": 11.938966720044721,
+      "n_required_mde80_le_diff": 4562,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": -2.5,
+        "ci_low_pp": -7.5,
+        "ci_high_pp": 2.0,
+        "n_tasks": 200,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 14,
+        "b_only": 9,
+        "both_same": 177
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 2.50pp 未超过 MDE80 11.94pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3"
+      ]
+    },
+    {
+      "id": "G09",
+      "title": "TrackA merged200: step-calc vs direct",
+      "direction": "step-calc - direct",
+      "a_passed": 27,
+      "b_passed": 184,
+      "n": 200,
+      "diff_pp": 78.5,
+      "mde80_pp": 11.938966720044721,
+      "n_required_mde80_le_diff": 5,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 78.5,
+        "ci_low_pp": 72.5,
+        "ci_high_pp": 84.0,
+        "n_tasks": 200,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 157,
+        "both_same": 43
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 78.50pp > MDE80 11.94pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §§3-4"
+      ]
+    },
+    {
+      "id": "G10",
+      "title": "TrackA merged200: cot-zero vs direct",
+      "direction": "cot-zero - direct",
+      "a_passed": 27,
+      "b_passed": 186,
+      "n": 200,
+      "diff_pp": 79.5,
+      "mde80_pp": 11.938966720044721,
+      "n_required_mde80_le_diff": 5,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 79.5,
+        "ci_low_pp": 74.0,
+        "ci_high_pp": 85.0,
+        "n_tasks": 200,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 159,
+        "both_same": 41
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 79.50pp > MDE80 11.94pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §§3-4"
+      ]
+    },
+    {
+      "id": "G11",
+      "title": "TrackA merged200: few-shot vs direct",
+      "direction": "few-shot - direct",
+      "a_passed": 27,
+      "b_passed": 179,
+      "n": 200,
+      "diff_pp": 76.0,
+      "mde80_pp": 11.938966720044721,
+      "n_required_mde80_le_diff": 5,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 76.0,
+        "ci_low_pp": 69.5,
+        "ci_high_pp": 82.0,
+        "n_tasks": 200,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 3,
+        "b_only": 155,
+        "both_same": 42
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 76.00pp > MDE80 11.94pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3 totals表"
+      ]
+    },
+    {
+      "id": "G12",
+      "title": "TrackA merged200: few-shot vs cot-zero",
+      "direction": "few-shot - cot-zero",
+      "a_passed": 186,
+      "b_passed": 179,
+      "n": 200,
+      "diff_pp": -3.5,
+      "mde80_pp": 11.938966720044721,
+      "n_required_mde80_le_diff": 2328,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": -3.5,
+        "ci_low_pp": -7.5,
+        "ci_high_pp": 0.0,
+        "n_tasks": 200,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 11,
+        "b_only": 4,
+        "both_same": 185
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 3.50pp 未超过 MDE80 11.94pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "results/rounds/round4/trackA-merged.json pairs"
+      ]
+    },
+    {
+      "id": "G13",
+      "title": "TrackC gemma3:4b held40: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 34,
+      "b_passed": 36,
+      "n": 40,
+      "diff_pp": 5.0,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 1141,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 5.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 12.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 2,
+        "both_same": 38
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 5.00pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G14",
+      "title": "TrackC gemma3:4b held40: concise-reason vs step-calc",
+      "direction": "concise-reason - step-calc",
+      "a_passed": 34,
+      "b_passed": 31,
+      "n": 40,
+      "diff_pp": -7.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 507,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": -7.5,
+        "ci_low_pp": -20.0,
+        "ci_high_pp": 5.0,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 5,
+        "b_only": 2,
+        "both_same": 33
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 7.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G15",
+      "title": "TrackC qwen2:7b held40: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 35,
+      "b_passed": 34,
+      "n": 40,
+      "diff_pp": -2.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4562,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": -2.5,
+        "ci_low_pp": -15.0,
+        "ci_high_pp": 10.0,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 4,
+        "b_only": 3,
+        "both_same": 33
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 2.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G16",
+      "title": "TrackC qwen2:7b held40: concise-reason vs step-calc",
+      "direction": "concise-reason - step-calc",
+      "a_passed": 35,
+      "b_passed": 37,
+      "n": 40,
+      "diff_pp": 5.0,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 1141,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 5.0,
+        "ci_low_pp": -7.5,
+        "ci_high_pp": 17.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 2,
+        "b_only": 4,
+        "both_same": 34
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 5.00pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G17",
+      "title": "TrackC llama3.1:8b held40: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 36,
+      "b_passed": 38,
+      "n": 40,
+      "diff_pp": 5.0,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 1141,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 5.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 12.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 2,
+        "both_same": 38
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 5.00pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G18",
+      "title": "TrackC llama3.1:8b held40: concise-reason vs step-calc",
+      "direction": "concise-reason - step-calc",
+      "a_passed": 36,
+      "b_passed": 35,
+      "n": 40,
+      "diff_pp": -2.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4562,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": -2.5,
+        "ci_low_pp": -15.0,
+        "ci_high_pp": 7.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 3,
+        "b_only": 2,
+        "both_same": 35
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 2.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G19",
+      "title": "TrackC gemma3:4b held40: cot-zero vs direct",
+      "direction": "cot-zero - direct",
+      "a_passed": 1,
+      "b_passed": 36,
+      "n": 40,
+      "diff_pp": 87.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 87.5,
+        "ci_low_pp": 75.0,
+        "ci_high_pp": 97.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 35,
+        "both_same": 5
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 87.50pp > MDE80 26.70pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b/§4 C19"
+      ]
+    },
+    {
+      "id": "G20",
+      "title": "TrackC qwen2:7b held40: cot-zero vs direct",
+      "direction": "cot-zero - direct",
+      "a_passed": 2,
+      "b_passed": 34,
+      "n": 40,
+      "diff_pp": 80.0,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 5,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 80.0,
+        "ci_low_pp": 65.0,
+        "ci_high_pp": 92.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 1,
+        "b_only": 33,
+        "both_same": 6
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 80.00pp > MDE80 26.70pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b/§4 C19"
+      ]
+    },
+    {
+      "id": "G21",
+      "title": "TrackC llama3.1:8b held40: cot-zero vs direct",
+      "direction": "cot-zero - direct",
+      "a_passed": 0,
+      "b_passed": 38,
+      "n": 40,
+      "diff_pp": 95.0,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 95.0,
+        "ci_low_pp": 87.5,
+        "ci_high_pp": 100.0,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 38,
+        "both_same": 2
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 95.00pp > MDE80 26.70pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §3b/§4 C19"
+      ]
+    },
+    {
+      "id": "G22",
+      "title": "运行间方差rep1 held40: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 36,
+      "b_passed": 38,
+      "n": 40,
+      "diff_pp": 5.0,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 1141,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 5.0,
+        "ci_low_pp": -5.0,
+        "ci_high_pp": 15.0,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 1,
+        "b_only": 3,
+        "both_same": 36
+      },
+      "flip": "同配置 3 次重复（rep1-3）逐题 passed 序列；按 E14 的 R=10 标准，R=3 只作描述性稳定性检查，不作显著性判定。",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 5.00pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §5",
+        "results/rounds/round4/ROUND4-VARIANCE.md"
+      ]
+    },
+    {
+      "id": "G23",
+      "title": "运行间方差rep2 held40: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 37,
+      "b_passed": 38,
+      "n": 40,
+      "diff_pp": 2.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4562,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 2.5,
+        "ci_low_pp": -5.0,
+        "ci_high_pp": 12.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 1,
+        "b_only": 2,
+        "both_same": 37
+      },
+      "flip": "同配置 3 次重复（rep1-3）逐题 passed 序列；按 E14 的 R=10 标准，R=3 只作描述性稳定性检查，不作显著性判定。",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 2.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §5"
+      ]
+    },
+    {
+      "id": "G24",
+      "title": "运行间方差rep3 held40: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 37,
+      "b_passed": 38,
+      "n": 40,
+      "diff_pp": 2.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4562,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 2.5,
+        "ci_low_pp": -5.0,
+        "ci_high_pp": 12.5,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 1,
+        "b_only": 2,
+        "both_same": 37
+      },
+      "flip": "同配置 3 次重复（rep1-3）逐题 passed 序列；按 E14 的 R=10 标准，R=3 只作描述性稳定性检查，不作显著性判定。",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 2.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §5"
+      ]
+    },
+    {
+      "id": "G25",
+      "title": "TrackB SVAMP1000: step-calc vs direct",
+      "direction": "step-calc - direct",
+      "a_passed": 647,
+      "b_passed": 920,
+      "n": 1000,
+      "diff_pp": 27.3,
+      "mde80_pp": 5.33926823342554,
+      "n_required_mde80_le_diff": 39,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 27.3,
+        "ci_low_pp": 24.4,
+        "ci_high_pp": 30.3,
+        "n_tasks": 1000,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 17,
+        "b_only": 290,
+        "both_same": 693
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 27.30pp > MDE80 5.34pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md 首表"
+      ]
+    },
+    {
+      "id": "G26",
+      "title": "TrackB MultiArith180: step-calc vs direct",
+      "direction": "step-calc - direct",
+      "a_passed": 87,
+      "b_passed": 180,
+      "n": 180,
+      "diff_pp": 51.666666666666664,
+      "mde80_pp": 12.584775914763727,
+      "n_required_mde80_le_diff": 11,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 51.666666666666664,
+        "ci_low_pp": 44.44444444444444,
+        "ci_high_pp": 58.88888888888889,
+        "n_tasks": 180,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 93,
+        "both_same": 87
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 51.67pp > MDE80 12.58pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md 首表"
+      ]
+    },
+    {
+      "id": "G27",
+      "title": "TrackB ASDiv2249: step-calc vs direct",
+      "direction": "step-calc - direct",
+      "a_passed": 1589,
+      "b_passed": 2026,
+      "n": 2249,
+      "diff_pp": 19.43085815918186,
+      "mde80_pp": 3.560303422083535,
+      "n_required_mde80_le_diff": 76,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 19.43085815918186,
+        "ci_low_pp": 17.56336149399733,
+        "ci_high_pp": 21.431747443308137,
+        "n_tasks": 2249,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 65,
+        "b_only": 502,
+        "both_same": 1682
+      },
+      "flip": "未测",
+      "verdict": "SUPPORTED",
+      "verdict_reason": "|差| 19.43pp > MDE80 3.56pp，且有配对证据",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md 首表"
+      ]
+    },
+    {
+      "id": "G28",
+      "title": "TrackB Amendment SVAMP999有效子集: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 919,
+      "b_passed": 933,
+      "n": 999,
+      "diff_pp": 1.4014014014014013,
+      "mde80_pp": 5.341939871437822,
+      "n_required_mde80_le_diff": 14516,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 1.4014014014014013,
+        "ci_low_pp": 0.10010010010010009,
+        "ci_high_pp": 2.7027027027027026,
+        "n_tasks": 999,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 16,
+        "b_only": 30,
+        "both_same": 953
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 1.40pp 未超过 MDE80 5.34pp",
+      "carrier_ok": true,
+      "notes": [
+        "源文件无 totals/pairs 块，计数由 details 直接重算",
+        "排除 1 个含 error 格任务: ['chal-513']"
+      ],
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md Amendment节边界2/5"
+      ]
+    },
+    {
+      "id": "G29",
+      "title": "TrackB Amendment MultiArith180: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 180,
+      "b_passed": 180,
+      "n": 180,
+      "diff_pp": 0.0,
+      "mde80_pp": 12.584775914763727,
+      "n_required_mde80_le_diff": null,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 0.0,
+        "ci_low_pp": 0.0,
+        "ci_high_pp": 0.0,
+        "n_tasks": 180,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 0,
+        "b_only": 0,
+        "both_same": 180
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 0.00pp 未超过 MDE80 12.58pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md Amendment节"
+      ]
+    },
+    {
+      "id": "G30",
+      "title": "TrackB Amendment ASDiv2248: cot-zero vs step-calc",
+      "direction": "cot-zero - step-calc",
+      "a_passed": 2031,
+      "b_passed": 2035,
+      "n": 2248,
+      "diff_pp": 0.17793594306049823,
+      "mde80_pp": 3.5610952164716365,
+      "n_required_mde80_le_diff": 900402,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 0.17793594306049823,
+        "ci_low_pp": -0.5782918149466192,
+        "ci_high_pp": 0.9341637010676156,
+        "n_tasks": 2248,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 34,
+        "b_only": 38,
+        "both_same": 2176
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 0.18pp 未超过 MDE80 3.56pp",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md Amendment节"
+      ]
+    },
+    {
+      "id": "G31",
+      "title": "Task6提议器臂rep1 held40(Qwen3.8-27B AWQ): textgrad产物 vs cot-zero",
+      "direction": "textgrad - cot-zero",
+      "a_passed": 38,
+      "b_passed": 37,
+      "n": 40,
+      "diff_pp": -2.5,
+      "mde80_pp": 26.696341167127702,
+      "n_required_mde80_le_diff": 4562,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": -2.5,
+        "ci_low_pp": -10.0,
+        "ci_high_pp": 5.0,
+        "n_tasks": 40,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 2,
+        "b_only": 1,
+        "both_same": 37
+      },
+      "flip": "R=2：rep2 无逐题行，按 agreement 计数折算；cot-zero disagree 0/40，textgrad disagree 0/40",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 2.50pp 未超过 MDE80 26.70pp",
+      "carrier_ok": true,
+      "notes": [
+        "空臂：注入正文 == BASE_PROMPT + 换行；数值只作对照健全性检查"
+      ],
+      "source_refs": [
+        "paper/RESULTS.md §7",
+        "results/rounds/round5/proposer-arm-qwen38-27b-run2.json"
+      ]
+    },
+    {
+      "id": "G32",
+      "title": "Round5消融FPR: R2(仅gain>0) vs R1(五键门控)",
+      "direction": "R2 - R1",
+      "a_passed": 10,
+      "b_passed": 330,
+      "n": 800,
+      "diff_pp": 40.0,
+      "mde80_pp": null,
+      "n_required_mde80_le_diff": null,
+      "paired_ci_95_pp": null,
+      "paired_ci_basis": "不适用：币种不匹配（置换零池 FPR，非任务准确率对比）",
+      "paired_evidence": "none",
+      "discordant": null,
+      "flip": "未测：零模型调用，无重复运行",
+      "verdict": "NOT_AUDITABLE",
+      "verdict_reason": "币种不匹配：这是 800 个置换零池上的 FPR 差（零池共享题目、非独立），不是同组任务上两系统的成功率差；E2 的任务 MDE 与逐题配对 CI 不适用。保留源文件的配对 McNemar 操作性读法。",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §6",
+        "results/rounds/round5/ablation.json fpr.pooled"
+      ]
+    },
+    {
+      "id": "G33",
+      "title": "Round5消融FPR: R7@8(best-of-8) vs R1(五键门控)",
+      "direction": "R7@8 - R1",
+      "a_passed": 10,
+      "b_passed": 786,
+      "n": 800,
+      "diff_pp": 97.0,
+      "mde80_pp": null,
+      "n_required_mde80_le_diff": null,
+      "paired_ci_95_pp": null,
+      "paired_ci_basis": "不适用：币种不匹配（置换零池 FPR，非任务准确率对比）",
+      "paired_evidence": "none",
+      "discordant": null,
+      "flip": "未测：零模型调用，无重复运行",
+      "verdict": "NOT_AUDITABLE",
+      "verdict_reason": "币种不匹配：这是 800 个置换零池上的 FPR 差（零池共享题目、非独立），不是同组任务上两系统的成功率差；E2 的任务 MDE 与逐题配对 CI 不适用。保留源文件的配对 McNemar 操作性读法。",
+      "carrier_ok": true,
+      "notes": [],
+      "source_refs": [
+        "paper/RESULTS.md §6",
+        "results/rounds/round5/ablation.json fpr.pooled"
+      ]
+    },
+    {
+      "id": "G34",
+      "title": "QLoRA ability-b last_int口径: DPO adapter vs SFT base",
+      "direction": "adapter(DPO) - base(SFT)",
+      "a_passed": 26,
+      "b_passed": 34,
+      "n": 60,
+      "diff_pp": 13.333333333333334,
+      "mde80_pp": 21.797471286239865,
+      "n_required_mde80_le_diff": 161,
+      "paired_ci_95_pp": {
+        "mean_diff_pp": 13.333333333333334,
+        "ci_low_pp": -3.3333333333333335,
+        "ci_high_pp": 30.0,
+        "n_tasks": 60,
+        "n_boot": 2000,
+        "seed": 20261211,
+        "cluster": "question"
+      },
+      "paired_ci_basis": "任务级配对 bootstrap（重采样单位=题，2000 次，种子 20261211）",
+      "paired_evidence": "per_task_rows",
+      "discordant": {
+        "a_only": 10,
+        "b_only": 18,
+        "both_same": 32
+      },
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 13.33pp 未超过 MDE80 21.80pp",
+      "carrier_ok": true,
+      "notes": [
+        "last_int 口径的 GAIN 是输出形状收敛伪影；显式 Answer 口径符号翻转"
+      ],
+      "source_refs": [
+        "results/qlora-ability-b/ability_report.json",
+        "results/qlora-ability-b/DIAGNOSIS.md"
+      ]
+    },
+    {
+      "id": "G35",
+      "title": "QLoRA ability-b first_answer口径: DPO adapter vs SFT base",
+      "direction": "dpo - sft",
+      "a_passed": 45,
+      "b_passed": 35,
+      "n": 60,
+      "diff_pp": -16.666666666666668,
+      "mde80_pp": 21.797471286239865,
+      "n_required_mde80_le_diff": 103,
+      "paired_ci_95_pp": null,
+      "paired_ci_basis": "不可算：无逐题行",
+      "paired_evidence": "none",
+      "discordant": null,
+      "flip": "未测",
+      "verdict": "UNDERPOWERED",
+      "verdict_reason": "|差| 16.67pp 未超过 MDE80 21.80pp",
+      "carrier_ok": true,
+      "notes": [
+        "源文件只有解析器总计，无逐题行，不能算 cluster CI"
+      ],
+      "source_refs": [
+        "results/qlora-ability-b/parser_sensitivity.json per_parser.first_answer"
+      ]
+    }
+  ],
+  "mechanism_claims": [
+    {
+      "id": "C1",
+      "title": "精确 McNemar（双侧二项，非卡方）",
+      "verdict": "N/A",
+      "reason": "机制存在性：evokit/stats.py 的实现与手算夹具一致；无两条策略的任务准确率差，MDE/CI 不适用。"
+    },
+    {
+      "id": "C2",
+      "title": "账本一致性断言（total_b - total_a == better - worse）",
+      "verdict": "N/A",
+      "reason": "机制存在性：断言在晋升/合并/验证三处执行；无任务准确率轴，MDE/CI 不适用。"
+    },
+    {
+      "id": "C4",
+      "title": "晋升需 5 个证据键同时为 true",
+      "verdict": "N/A",
+      "reason": "机制存在性：五键布尔条件；无任务准确率轴，MDE/CI 不适用。"
+    },
+    {
+      "id": "C5",
+      "title": "Ed25519 自签名绑定 manifest",
+      "verdict": "N/A",
+      "reason": "机制存在性：签名/验签代码与 bundle 哈希；无任务准确率轴，MDE/CI 不适用。"
+    },
+    {
+      "id": "C8",
+      "title": "回滚可用（round1 原件已备份）",
+      "verdict": "N/A",
+      "reason": "机制存在性：回滚目录与 registry 字段；无任务准确率轴，MDE/CI 不适用。"
+    }
+  ],
+  "counts_empirical": {
+    "SUPPORTED": 11,
+    "UNDERPOWERED": 21,
+    "NOT_AUDITABLE": 3
+  },
+  "counts_mechanism": 5,
+  "e10_reference_counts": {
+    "SUPPORTED": 11,
+    "UNDERPOWERED": 21,
+    "NOT_AUDITABLE": 3
+  },
+  "counts_match_e10": true,
+  "carriers_ok": true
+}

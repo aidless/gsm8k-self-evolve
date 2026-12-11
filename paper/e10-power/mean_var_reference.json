@@ -1,0 +1,13 @@
+{
+  "schema_version": "e2-mean-var-ref-v1",
+  "mean_var_corpus": 0.18160416666666668,
+  "caliber": "E2 corpus mean_var = mean_i p_i(1-p_i) over E2 tasks（中段 p 占比较高，保守分辨尺）",
+  "provenance": {
+    "source": "agent-eval-lab/experiments/e10-two-lines-audit/data/e2_reference/results.json",
+    "field": "sample_size_table_corpus[0].mean_var_corpus",
+    "source_sha256": "0f45e8db885b369ef6cf0b607dfe3b6936ff823e0fcb4f64ac3bd0a80c8efd9d",
+    "crosscheck_n45_mde80_pp": 25.169551829527453,
+    "crosscheck_tolerance_pp": 1e-09
+  },
+  "formula": "SE_diff=sqrt(2*mean_var/n); MDE80=(z0.975+z0.80)*SE_diff; z0.975=1.959963984540054, z0.80=0.8416212335729143"
+}

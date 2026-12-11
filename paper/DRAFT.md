@@ -41,12 +41,14 @@ Qwen2-7B; directions mixed; no equivalence test was run,
 so these are non-detections rather than demonstrations of equivalence), and its
 original gain over the incumbent does not detectably replicate on any of the
 three additional models. The only robust effect we
-observe is that CoT-style prompting beats number-only answering. We quantify
-run-to-run variance (three repeats; accuracy spread ≤ 0.025; zero
-significance-verdict flips) and verify that all questions are official GSM8K
-**test** items with zero overlap with the GSM8K **train** split. We argue that
-gates which cannot fail — and reports which do not show them failing — are the
-actual obstacle to progress in self-improving systems.
+observe is that CoT-style prompting beats number-only answering. We report
+run-to-run variance as a three-repeat descriptive stability check (accuracy
+spread ≤ 0.025) and explicitly do not treat R = 3 as a significance design;
+the companion R = 10 audit is the power reference. We also verify that all
+questions are official GSM8K **test** items with zero overlap with the GSM8K
+**train** split. We argue that gates which cannot fail — and reports which do
+not show them failing — are the actual obstacle to progress in self-improving
+systems.
 
 ## 1. Introduction
 
@@ -364,6 +366,17 @@ same items, of the same magnitude. We additionally note that an earlier
 informal "≈±10%" drift estimate from the first round was **not** reproduced
 here; we record both rather than quietly replacing the older figure.
 
+**R = 3 is a descriptive stability check, not a significance design (2026-12-11
+note).** The three repeats above are the *historical* run-to-run record. A
+companion audit (E14, `agent-eval-lab/experiments/e14-hard-v31-r10/`) shows
+that at R = 3 the task-level pairwise CI still overlaps while R = 10 separates
+the same two models; we therefore do **not** rest any significance claim on
+this R = 3 block. Where this paper says "zero flips" above, read it as "no
+observed flip in three repeats", not as a power statement. A future
+replication should use the R = 10 protocol and report a task-level cluster CI;
+the R = 3 numbers are retained here for history and are not upgraded into an
+R = 10 claim.
+
 ### 5.6 Decision-rule ablation: the gate suppresses false promotions
 
 The results above show the gate *behaving* correctly (accepting a true gain,
@@ -514,6 +527,19 @@ coverage zero is derived and falsifiable but does not discriminate between
 mechanisms, its success benefit is undetected, and its error control is not
 measurable without ground-truth safety labels (manuscript in preparation).
 
+**An external ceiling, and why it does not transfer.** Mini-Frontier-Lab
+(arXiv:2612.17333) puts 29 long-horizon RSI tasks on real LLM training stacks
+and an 8-GPU node; the strongest of eight frontier models reaches the human
+expert bar at **3.4% pass@1**. That is the right ceiling to quote when someone
+asks what harness-level self-evolution can currently do on training-stack work.
+It is not the ceiling for AppWorld-style short tool tasks: HarnessWorld
+(arXiv:2612.15249) reports higher AppWorld Task Goal Completion than exhaustive
+evaluation, and that result belongs to a different task family. The two numbers
+are not interchangeable, and neither licenses an extrapolation to the other.
+Our own boundary result is narrower still — prompt-policy promotion on 240 GSM8K
+test items — and the 3.4% figure is context for that boundary, not a baseline
+this paper beats.
+
 ## 7. Limitations
 
 - **Scope of the negative claim.** "No significant difference" is not proof of
@@ -526,6 +552,19 @@ measurable without ground-truth safety labels (manuscript in preparation).
 - **Backends.** Locally served 4B–8B instruction models, plus one remote
   AWQ-INT4-quantised 27B arm (§5.7); nothing here licenses
   a claim about frontier models or about transfer to other task families.
+- **External capability bound, and the task family it comes from.** A useful
+  counterweight to optimistic readings of harness-level self-improvement is
+  Mini-Frontier-Lab (MFL, arXiv:2612.17333, submitted 2026-12-10): 29
+  long-horizon RSI tasks on realistic LLM training stacks with an 8-GPU node,
+  where the strongest of eight frontier models reaches the human expert bar at
+  **3.4% pass@1**. HarnessWorld (arXiv:2612.15249) reports *higher* AppWorld
+  Task Goal Completion than exhaustive evaluation, but AppWorld-style short
+  tool tasks and MFL's 8-GPU training-stack tasks are different task families;
+  neither result can be extrapolated into the other. This paper's boundary
+  result is correspondingly narrow: it is about prompt-policy promotion on 240
+  GSM8K test items, not about RSI at large. The 3.4% figure is a ceiling
+  calibration for claims about training-stack RSI, not a score this paper
+  reproduces or competes with.
 - **The transfer study was executed, and its preregistered rule triggered.**
   The preregistered cross-dataset rule (`step-calc` beats number-only with
   p < 0.05 on SVAMP-full and gain > 0 on all three sets) was run on 2026-09-13
@@ -646,6 +685,7 @@ entry points:
 | recompute cross-model statistics | per-model result files + summariser |
 | recompute run-to-run variance | three repeat files + variance report |
 | recompute the decision-rule ablation (§5.6) | `scripts/ablation_gate.py` (zero model calls) + `scripts/audit_gate_rules.py` |
+| recompute MDE80 + task-level cluster CI for all 40 claims | `scripts/power_audit.py` → `paper/E10-POWER-AUDIT.md` |
 | verify question provenance | provenance script (fetches official GSM8K) |
 | gate the released artefact | publish gate (excludes internal dirs, logs, keys) |
 
@@ -679,6 +719,8 @@ documented with the exact pristine hash.
 - Model cards for the cross-model backends: *Gemma 3 (4B-it)* — https://huggingface.co/google/gemma-3-4b-it ; *Llama 3.1 (8B)* — https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md (both accessed 2026-09-16).
 - Wei, J., et al. (2022). *Chain-of-Thought Prompting Elicits Reasoning in Large Language Models*. arXiv:2201.11903.
 - Kojima, T., et al. (2022). *Large Language Models are Zero-Shot Reasoners*. arXiv:2205.11916.
+- Zhu, J., Wei, Y., Zhang, F., Lieret, K., Yang, J., Wang, Y., Li, Z., Su, A., Zhang, D., Yin, P., Zhang, Y., Yang, Y., Zhou, C., Liang, C., Lin, J. X., Gonzalez, J. E., Zaharia, M., Dao, T., Murray, N., Zettlemoyer, L., Yu, T., Sun, Z., Khabsa, M., Zuo, S., & Hou, R. (2026). *Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?* arXiv:2612.17333. (Abs page checked 2026-12-11: submitted 2026-12-10; 29 tasks, 8 frontier models, best pass@1 3.4%.)
+- Yu, J., Chen, Y., Yang, J., Lu, P., & Chen, G. (2026). *HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses*. arXiv:2612.15249. (Abs page checked 2026-12-11: submitted 2026-12-09; AppWorld/ScienceWorld task families.)
 
 > **Pre-submission checklist.** (i) verify every reference above against its
 > primary source and complete missing author lists; (ii) finalise the

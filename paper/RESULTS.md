@@ -139,6 +139,11 @@ Headline 配对（精确 McNemar）：
 
 - **显著性判定翻转的配对数 = 0**：step-calc vs cot-zero（p=.625/1.00/1.00）、
   vs concise-reason（p=.500/.250/.250）三轮均不显著。
+- **R=3 只是描述性稳定性检查（2026-12-11 注记）**：三重复不能当显著性设计。
+  E14 显示 R=3 时任务级 pairwise CI 仍重叠，R=10 才分辨同一对模型
+  （`agent-eval-lab/experiments/e14-hard-v31-r10/`）。本节的 p 值与"零翻转"
+  保留为历史记录，不用来支撑任何显著性结论；未来复现应走 R=10 + 任务级 cluster CI。
+  本条不把 R=3 的数字升级成 R=10 的结果。
 - 跨环境差异同量级：同模型同 40 题，云端 cot-zero 39/40 vs 本地 38/40（差 1 题）。
 - 故单次 40 题结果只应在 **±0.025–0.05** 内解读；定性结论稳健。
 - 完整记录：`ROUND4-VARIANCE.md`；复算：`scripts/variance_report.py`。

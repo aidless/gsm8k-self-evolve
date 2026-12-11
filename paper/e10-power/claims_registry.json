@@ -1,0 +1,634 @@
+{
+  "registry_version": "gsm-e10-power-v1",
+  "provenance": {
+    "source": "agent-eval-lab/experiments/e10-two-lines-audit/data/claims_registry.json",
+    "source_sha256": "66bb2b84e026f0ca559e23453ba10bc5120108b9a7d812dbe041145000f1f9f4",
+    "copied_at": "2026-12-11",
+    "scope": "gsm8k-self-evolve 的 35 条经验性对比声明（G01-G35）；不含 mini 线 M01-M05",
+    "note": "只拷贝声明定义与来源指针，不拷贝 E10 的任何重算值/判决；本仓脚本自行从原始结果文件重算。"
+  },
+  "claims": [
+    {
+      "id": "G01",
+      "line": "gsm8k-self-evolve",
+      "title": "Round2盲留出合并200: step-calc vs concise-reason",
+      "extractor": "merged_bundle",
+      "policy_a": "concise-reason",
+      "policy_b": "step-calc",
+      "claimed_a_passed": 156,
+      "claimed_b_passed": 185,
+      "claimed_n": 200,
+      "repeats_count": 1,
+      "repeats_basis": "batch1(40)+batch2(160)各单次temperature=0运行合并; 无同配置重复运行记录",
+      "source_refs": [
+        "paper/RESULTS.md §1",
+        "signed/bundle.json heldout_evidence",
+        "README.md Result节"
+      ]
+    },
+    {
+      "id": "G02",
+      "line": "gsm8k-self-evolve",
+      "title": "旧headline跨集对比: direct(held40 5/40) -> step-calc(merged200 185/200)",
+      "extractor": "cross_set_old",
+      "policy_a": "direct",
+      "policy_b": "step-calc",
+      "claimed_a_passed": 5,
+      "claimed_a_n": 40,
+      "claimed_b_passed": 185,
+      "claimed_b_n": 200,
+      "claimed_n": null,
+      "repeats_count": 1,
+      "repeats_basis": "两端点各单次运行; 端点不在同一集合",
+      "source_refs": [
+        "paper/RESULTS.md §4 C12溯源注记(源文件自述两端点来自不同集合)",
+        "results/heldout-result.json",
+        "signed/bundle.json"
+      ]
+    },
+    {
+      "id": "G03",
+      "line": "gsm8k-self-evolve",
+      "title": "Round2 batch1 held40: step-calc vs concise-reason",
+      "extractor": "details_list_heldout_round2",
+      "policy_a": "concise_reason",
+      "policy_b": "step_calc",
+      "claimed_a_passed": 35,
+      "claimed_b_passed": 38,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行; 本卡是G01合并集的子集,不独立重复计权",
+      "source_refs": [
+        "results/heldout-round2-result.json"
+      ]
+    },
+    {
+      "id": "G04",
+      "line": "gsm8k-self-evolve",
+      "title": "Round2 batch2 held160: step-calc vs concise-reason",
+      "extractor": "batch2_counts",
+      "policy_a": "concise_reason",
+      "policy_b": "step_calc",
+      "claimed_a_passed": 121,
+      "claimed_b_passed": 147,
+      "claimed_n": 160,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行; README明述该批逐题details未落盘,仅权威paired计数",
+      "source_refs": [
+        "results/heldout-batch2-result.json",
+        "README.md Honest semantics"
+      ]
+    },
+    {
+      "id": "G05",
+      "line": "gsm8k-self-evolve",
+      "title": "Round3 held40: reflect-retry vs step-calc(incumbent)",
+      "extractor": "details_list_round3",
+      "policy_a": "step_calc",
+      "policy_b": "reflect_retry",
+      "claimed_a_passed": 36,
+      "claimed_b_passed": 36,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §2",
+        "results/rounds/round3/heldout40-round3.json"
+      ]
+    },
+    {
+      "id": "G06",
+      "line": "gsm8k-self-evolve",
+      "title": "Round3 held40: textgrad-prompt vs step-calc(incumbent)",
+      "extractor": "details_list_round3",
+      "policy_a": "step_calc",
+      "policy_b": "textgrad",
+      "claimed_a_passed": 36,
+      "claimed_b_passed": 37,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §2",
+        "results/rounds/round3/heldout40-round3.json"
+      ]
+    },
+    {
+      "id": "G07",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackA merged200: cot-zero vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackA-merged.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 184,
+      "claimed_b_passed": 186,
+      "claimed_n": 200,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行(qwen2.5:7b)",
+      "source_refs": [
+        "paper/RESULTS.md §3"
+      ]
+    },
+    {
+      "id": "G08",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackA merged200: few-shot vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackA-merged.json",
+      "pair_key": "step-calc_vs_few-shot",
+      "policy_a": "step-calc",
+      "policy_b": "few-shot",
+      "claimed_a_passed": 184,
+      "claimed_b_passed": 179,
+      "claimed_n": 200,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3"
+      ]
+    },
+    {
+      "id": "G09",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackA merged200: step-calc vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackA-merged.json",
+      "pair_key": "direct_vs_step-calc",
+      "policy_a": "direct",
+      "policy_b": "step-calc",
+      "claimed_a_passed": 27,
+      "claimed_b_passed": 184,
+      "claimed_n": 200,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §§3-4"
+      ]
+    },
+    {
+      "id": "G10",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackA merged200: cot-zero vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackA-merged.json",
+      "pair_key": "direct_vs_cot-zero",
+      "policy_a": "direct",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 27,
+      "claimed_b_passed": 186,
+      "claimed_n": 200,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §§3-4"
+      ]
+    },
+    {
+      "id": "G11",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackA merged200: few-shot vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackA-merged.json",
+      "pair_key": "direct_vs_few-shot",
+      "policy_a": "direct",
+      "policy_b": "few-shot",
+      "claimed_a_passed": 27,
+      "claimed_b_passed": 179,
+      "claimed_n": 200,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3 totals表"
+      ]
+    },
+    {
+      "id": "G12",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackA merged200: few-shot vs cot-zero",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackA-merged.json",
+      "pair_key": "cot-zero_vs_few-shot",
+      "policy_a": "cot-zero",
+      "policy_b": "few-shot",
+      "claimed_a_passed": 186,
+      "claimed_b_passed": 179,
+      "claimed_n": 200,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "results/rounds/round4/trackA-merged.json pairs"
+      ]
+    },
+    {
+      "id": "G13",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC gemma3:4b held40: cot-zero vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-gemma3-4b-heldout40.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 34,
+      "claimed_b_passed": 36,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G14",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC gemma3:4b held40: concise-reason vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-gemma3-4b-heldout40.json",
+      "pair_key": "step-calc_vs_concise-reason",
+      "policy_a": "step-calc",
+      "policy_b": "concise-reason",
+      "claimed_a_passed": 34,
+      "claimed_b_passed": 31,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G15",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC qwen2:7b held40: cot-zero vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-qwen2-7b-heldout40.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 35,
+      "claimed_b_passed": 34,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G16",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC qwen2:7b held40: concise-reason vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-qwen2-7b-heldout40.json",
+      "pair_key": "step-calc_vs_concise-reason",
+      "policy_a": "step-calc",
+      "policy_b": "concise-reason",
+      "claimed_a_passed": 35,
+      "claimed_b_passed": 37,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G17",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC llama3.1:8b held40: cot-zero vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-llama31-8b-heldout40.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 36,
+      "claimed_b_passed": 38,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G18",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC llama3.1:8b held40: concise-reason vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-llama31-8b-heldout40.json",
+      "pair_key": "step-calc_vs_concise-reason",
+      "policy_a": "step-calc",
+      "policy_b": "concise-reason",
+      "claimed_a_passed": 36,
+      "claimed_b_passed": 35,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b"
+      ]
+    },
+    {
+      "id": "G19",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC gemma3:4b held40: cot-zero vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-gemma3-4b-heldout40.json",
+      "pair_key": "direct_vs_cot-zero",
+      "policy_a": "direct",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 1,
+      "claimed_b_passed": 36,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b/§4 C19"
+      ]
+    },
+    {
+      "id": "G20",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC qwen2:7b held40: cot-zero vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-qwen2-7b-heldout40.json",
+      "pair_key": "direct_vs_cot-zero",
+      "policy_a": "direct",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 2,
+      "claimed_b_passed": 34,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b/§4 C19"
+      ]
+    },
+    {
+      "id": "G21",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackC llama3.1:8b held40: cot-zero vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/trackC-llama31-8b-heldout40.json",
+      "pair_key": "direct_vs_cot-zero",
+      "policy_a": "direct",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 0,
+      "claimed_b_passed": 38,
+      "claimed_n": 40,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "paper/RESULTS.md §3b/§4 C19"
+      ]
+    },
+    {
+      "id": "G22",
+      "line": "gsm8k-self-evolve",
+      "title": "运行间方差rep1 held40: cot-zero vs step-calc",
+      "extractor": "variance_rep",
+      "file": "gsm8k-self-evolve/results/rounds/round4/variance-qwen25-7b-rep1.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 36,
+      "claimed_b_passed": 38,
+      "claimed_n": 40,
+      "repeats_count": 3,
+      "repeats_basis": "同配置3次重复(rep1-3),逐题三轮结果在variance-rep*.json details中; 本卡差值取rep1",
+      "source_refs": [
+        "paper/RESULTS.md §5",
+        "results/rounds/round4/ROUND4-VARIANCE.md"
+      ]
+    },
+    {
+      "id": "G23",
+      "line": "gsm8k-self-evolve",
+      "title": "运行间方差rep2 held40: cot-zero vs step-calc",
+      "extractor": "variance_rep",
+      "file": "gsm8k-self-evolve/results/rounds/round4/variance-qwen25-7b-rep2.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 37,
+      "claimed_b_passed": 38,
+      "claimed_n": 40,
+      "repeats_count": 3,
+      "repeats_basis": "同配置3次重复(rep1-3); 本卡差值取rep2",
+      "source_refs": [
+        "paper/RESULTS.md §5"
+      ]
+    },
+    {
+      "id": "G24",
+      "line": "gsm8k-self-evolve",
+      "title": "运行间方差rep3 held40: cot-zero vs step-calc",
+      "extractor": "variance_rep",
+      "file": "gsm8k-self-evolve/results/rounds/round4/variance-qwen25-7b-rep3.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 37,
+      "claimed_b_passed": 38,
+      "claimed_n": 40,
+      "repeats_count": 3,
+      "repeats_basis": "同配置3次重复(rep1-3); 本卡差值取rep3",
+      "source_refs": [
+        "paper/RESULTS.md §5"
+      ]
+    },
+    {
+      "id": "G25",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackB SVAMP1000: step-calc vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/transfer-svamp.json",
+      "pair_key": "direct_vs_step-calc",
+      "policy_a": "direct",
+      "policy_b": "step-calc",
+      "claimed_a_passed": 647,
+      "claimed_b_passed": 920,
+      "claimed_n": 1000,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md 首表"
+      ]
+    },
+    {
+      "id": "G26",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackB MultiArith180: step-calc vs direct",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/transfer-multiarith.json",
+      "pair_key": "direct_vs_step-calc",
+      "policy_a": "direct",
+      "policy_b": "step-calc",
+      "claimed_a_passed": 87,
+      "claimed_b_passed": 180,
+      "claimed_n": 180,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行",
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md 首表"
+      ]
+    },
+    {
+      "id": "G27",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackB ASDiv2249: step-calc vs direct",
+      "extractor": "excerpt_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/transfer-asdiv.excerpt.jsonl",
+      "pair_key": "direct_vs_step-calc",
+      "policy_a": "direct",
+      "policy_b": "step-calc",
+      "claimed_a_passed": 1589,
+      "claimed_b_passed": 2026,
+      "claimed_n": 2249,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行; 源文件425801字节>200KB,摘录规则见SNAPSHOT_MANIFEST",
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md 首表"
+      ]
+    },
+    {
+      "id": "G28",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackB Amendment SVAMP999有效子集: cot-zero vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/transfer-cotzero-svamp.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 919,
+      "claimed_b_passed": 933,
+      "claimed_n": 999,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行; 整跑1000格含chal-513双臂TimeoutError,按源排除规则(任一臂error即退出配对)有效n=999",
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md Amendment节边界2/5"
+      ]
+    },
+    {
+      "id": "G29",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackB Amendment MultiArith180: cot-zero vs step-calc",
+      "extractor": "pairs_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/transfer-cotzero-multiarith.json",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 180,
+      "claimed_b_passed": 180,
+      "claimed_n": 180,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行; 两臂全对饱和,discordant=0",
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md Amendment节"
+      ]
+    },
+    {
+      "id": "G30",
+      "line": "gsm8k-self-evolve",
+      "title": "TrackB Amendment ASDiv2248: cot-zero vs step-calc",
+      "extractor": "excerpt_details",
+      "file": "gsm8k-self-evolve/results/rounds/round4/transfer-cotzero-asdiv.excerpt.jsonl",
+      "pair_key": "step-calc_vs_cot-zero",
+      "policy_a": "step-calc",
+      "policy_b": "cot-zero",
+      "claimed_a_passed": 2031,
+      "claimed_b_passed": 2035,
+      "claimed_n": 2248,
+      "repeats_count": 1,
+      "repeats_basis": "单次temperature=0运行; 源文件432938字节>200KB,摘录规则见SNAPSHOT_MANIFEST",
+      "source_refs": [
+        "results/rounds/round4/TRANSFER_RECORD.md Amendment节"
+      ]
+    },
+    {
+      "id": "G31",
+      "line": "gsm8k-self-evolve",
+      "title": "Task6提议器臂rep1 held40(Qwen3.8-27B AWQ): textgrad产物 vs cot-zero",
+      "extractor": "proposer_rep1",
+      "policy_a": "cot-zero",
+      "policy_b": "textgrad",
+      "claimed_a_passed": 38,
+      "claimed_b_passed": 37,
+      "claimed_n": 40,
+      "repeats_count": 2,
+      "repeats_basis": "2次重复; rep1逐题details在文件details中,rep2仅totals/pairs+agreement块(逐题行未存); 源文件自述该臂注入正文为空臂,数值对比只读作对照健全性检查",
+      "source_refs": [
+        "paper/RESULTS.md §7",
+        "results/rounds/round5/proposer-arm-qwen38-27b-run2.json"
+      ]
+    },
+    {
+      "id": "G32",
+      "line": "gsm8k-self-evolve",
+      "title": "Round5消融FPR: R2(仅gain>0) vs R1(五键门控)",
+      "extractor": "ablation_fpr",
+      "policy_a": "R1",
+      "policy_b": "R2",
+      "claimed_a_passed": 10,
+      "claimed_b_passed": 330,
+      "claimed_n": 800,
+      "repeats_count": 0,
+      "repeats_basis": "零模型调用; 800个置换零(4源池×200)共享题目非独立抽样,不是任务准确率重复运行",
+      "source_refs": [
+        "paper/RESULTS.md §6",
+        "results/rounds/round5/ablation.json fpr.pooled"
+      ]
+    },
+    {
+      "id": "G33",
+      "line": "gsm8k-self-evolve",
+      "title": "Round5消融FPR: R7@8(best-of-8) vs R1(五键门控)",
+      "extractor": "ablation_fpr",
+      "policy_a": "R1",
+      "policy_b": "R7@8",
+      "claimed_a_passed": 10,
+      "claimed_b_passed": 786,
+      "claimed_n": 800,
+      "repeats_count": 0,
+      "repeats_basis": "零模型调用; 800个置换零非独立任务抽样",
+      "source_refs": [
+        "paper/RESULTS.md §6",
+        "results/rounds/round5/ablation.json fpr.pooled"
+      ]
+    },
+    {
+      "id": "G34",
+      "line": "gsm8k-self-evolve",
+      "title": "QLoRA ability-b last_int口径: DPO adapter vs SFT base",
+      "extractor": "ability_details",
+      "policy_a": "base(SFT)",
+      "policy_b": "adapter(DPO)",
+      "claimed_a_passed": 26,
+      "claimed_b_passed": 34,
+      "claimed_n": 60,
+      "repeats_count": 1,
+      "repeats_basis": "单次生成集(每题一生成)按last_int解析; 源文件自述该GAIN为输出形状伪影",
+      "source_refs": [
+        "results/qlora-ability-b/ability_report.json",
+        "results/qlora-ability-b/DIAGNOSIS.md"
+      ]
+    },
+    {
+      "id": "G35",
+      "line": "gsm8k-self-evolve",
+      "title": "QLoRA ability-b first_answer口径: DPO adapter vs SFT base",
+      "extractor": "ability_parser_totals",
+      "policy_a": "sft",
+      "policy_b": "dpo",
+      "claimed_a_passed": 45,
+      "claimed_b_passed": 35,
+      "claimed_n": 60,
+      "repeats_count": 1,
+      "repeats_basis": "与G34同一批生成换解析口径; parser_sensitivity.json只有totals无逐题配对行",
+      "source_refs": [
+        "results/qlora-ability-b/parser_sensitivity.json per_parser.first_answer"
+      ]
+    }
+  ]
+}

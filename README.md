@@ -46,6 +46,7 @@ python tools/verify_evidence_chain.py    # 5-check chain; all 5 pass on HEAD
 python tools/verify_question_provenance.py
 python -m pytest -q                      # 256 tests collected; fresh clone without the cloud-only adapter artifacts: 243 passed, 13 skipped (8 lever-loop tests self-skip when adapter weights are absent, 1 registry test needs a .git checkout; measured 2026-12-11). With the adapters + Ollama present those tests run for real.
 python scripts/audit_gate_rules.py        # recomputes all 340 round-5 figures from pool rows
+python scripts/power_audit.py --check     # recomputes MDE80 + cluster CI for 40 claims; exit 2 on drift
 python tools/check_publish.py             # publication gate
 ```
 
@@ -115,7 +116,16 @@ Key IDs: stable version `eecacc0312d7` · bundle `step-calc@ad35903f5cb4`
   significance-verdict flips across repeats**. Read any single 40-question
   number within ≈±0.025–0.05; the qualitative verdicts are stable. (The older
   ≈±10% estimate from round 1 is not reproduced by this measurement; both are
-  recorded in `results/rounds/round4/ROUND4-VARIANCE.md`.)
+  recorded in `results/rounds/round4/ROUND4-VARIANCE.md`.) **R = 3 is a
+  descriptive stability check, not a significance design (2026-12-11):** the
+  companion E14 audit shows R = 3 still overlaps while R = 10 separates the
+  same pair, so no significance claim in this repo rests on the R = 3 block.
+- **Task-family bound (2026-12-11):** Mini-Frontier-Lab (arXiv:2612.17333)
+  reports 3.4% pass@1 for the strongest of eight frontier models on 29
+  long-horizon tasks on a real 8-GPU training stack. HarnessWorld
+  (arXiv:2612.15249) reports AppWorld-level gains. These are different task
+  families and cannot be extrapolated into each other — the 3.4% figure is a
+  ceiling calibration for training-stack RSI claims, not a GSM8K score.
 
 ## Install
 
@@ -263,6 +273,13 @@ strawman; `cot-zero` was not included as a control in Round 2.
 Boundaries: "no significant difference" is **not** proof of equivalence
 (no equivalence margin was preregistered; n=200 is underpowered for
 ±2-question effects). Full record: `results/rounds/round4/ROUND4-TRACKA-RESULT.md`.
+
+**Same-question / two-harness contrast (design only, 2026-12-11):** the most
+likely reviewer objection is that the harness, not the model, produced a
+difference. `PREREG-harness-contrast.md` freezes a 24-item × 2-harness design
+(opencode vs codex) with the same prompt, same scoring, R=3, and a same-model
+precondition; it is **not executed** and no model calls were made. The design
+can only screen for ≥34.46pp at n=24; it is not a small-effect test.
 
 ### Round 4 — Track C: cross-model validation
 
