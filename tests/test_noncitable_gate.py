@@ -11,6 +11,7 @@ built in a tmp dir and must produce a non-empty error list. Running the script f
 another directory is not a counter-proof: its ROOT is derived from __file__, so it
 would read the real registry and pass regardless.
 """
+
 from __future__ import annotations
 
 import importlib.util
@@ -24,7 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _gate():
     spec = importlib.util.spec_from_file_location(
-        "check_noncitable_under_test", ROOT / "tools" / "check_noncitable.py")
+        "check_noncitable_under_test", ROOT / "tools" / "check_noncitable.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -35,20 +37,25 @@ def gate():
     return _gate()
 
 
-CAUSE = ("INVALIDATED because the endpoint returned transport failures on 840 of 1000 "
-         "cells, so the totals conflate lost calls with wrong answers; those are not "
-         "measurements and the failure mode is documented.")
-RULE = ("EXCLUDED CELL under a rule stated before the subset was examined: a cell is "
-        "dropped iff the model provably fails to terminate on that question, because "
-        "the output loops and never returns.")
+CAUSE = (
+    "INVALIDATED because the endpoint returned transport failures on 840 of 1000 "
+    "cells, so the totals conflate lost calls with wrong answers; those are not "
+    "measurements and the failure mode is documented."
+)
+RULE = (
+    "EXCLUDED CELL under a rule stated before the subset was examined: a cell is "
+    "dropped iff the model provably fails to terminate on that question, because "
+    "the output loops and never returns."
+)
 
 
 def _sandbox(tmp_path: Path, entries: list[dict], docs: dict[str, str] | None = None):
     """Build a minimal repo the gate can be pointed at."""
     (tmp_path / "results").mkdir(parents=True, exist_ok=True)
     reg = tmp_path / "results" / "NONCITABLE.json"
-    reg.write_text(json.dumps({"schema_version": 1, "note": "n", "entries": entries}),
-                   encoding="utf-8")
+    reg.write_text(
+        json.dumps({"schema_version": 1, "note": "n", "entries": entries}), encoding="utf-8"
+    )
     for rel, body in (docs or {}).items():
         p = tmp_path / rel
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -58,6 +65,11 @@ def _sandbox(tmp_path: Path, entries: list[dict], docs: dict[str, str] | None = 
 
 def test_the_real_registry_passes(gate):
     """The shipped state must be clean, or the gate is noise."""
+    if not (ROOT / ".git").exists():
+        pytest.skip(
+            "needs a git checkout: absent-by-design backing is "
+            "verified via git check-ignore, unavailable in a tarball"
+        )
     errors, _ = gate.check()
     assert errors == [], errors
 
@@ -65,15 +77,17 @@ def test_the_real_registry_passes(gate):
 def test_a_coherent_entry_passes(gate, tmp_path):
     (tmp_path / "results").mkdir(parents=True)
     (tmp_path / "results" / "x.json").write_text("{}", encoding="utf-8")
-    reg, root = _sandbox(tmp_path, [{"path": "results/x.json", "reason": CAUSE,
-                                     "declared_in": "this registry"}])
+    reg, root = _sandbox(
+        tmp_path, [{"path": "results/x.json", "reason": CAUSE, "declared_in": "this registry"}]
+    )
     errors, _ = gate.check(reg, root)
     assert errors == [], errors
 
 
 def test_counter_proof_missing_target(gate, tmp_path):
-    reg, root = _sandbox(tmp_path, [{"path": "results/absent.json", "reason": CAUSE,
-                                     "declared_in": "this registry"}])
+    reg, root = _sandbox(
+        tmp_path, [{"path": "results/absent.json", "reason": CAUSE, "declared_in": "this registry"}]
+    )
     errors, _ = gate.check(reg, root)
     assert any("does not exist" in e for e in errors), errors
 
@@ -82,9 +96,16 @@ def test_counter_proof_reason_without_a_cause(gate, tmp_path):
     """An entry that only says 'not citable' tells a reader nothing about why."""
     (tmp_path / "results").mkdir(parents=True)
     (tmp_path / "results" / "x.json").write_text("{}", encoding="utf-8")
-    reg, root = _sandbox(tmp_path, [{"path": "results/x.json",
-                                     "reason": "Do not cite this file.",
-                                     "declared_in": "this registry"}])
+    reg, root = _sandbox(
+        tmp_path,
+        [
+            {
+                "path": "results/x.json",
+                "reason": "Do not cite this file.",
+                "declared_in": "this registry",
+            }
+        ],
+    )
     errors, _ = gate.check(reg, root)
     assert any("does not state a cause" in e for e in errors), errors
 
@@ -92,22 +113,39 @@ def test_counter_proof_reason_without_a_cause(gate, tmp_path):
 def test_counter_proof_declared_in_points_at_nothing(gate, tmp_path):
     (tmp_path / "results").mkdir(parents=True)
     (tmp_path / "results" / "x.json").write_text("{}", encoding="utf-8")
-    reg, root = _sandbox(tmp_path, [{"path": "results/x.json", "reason": CAUSE,
-                                     "declared_in": "docs/nowhere.md section 3"}])
+    reg, root = _sandbox(
+        tmp_path,
+        [{"path": "results/x.json", "reason": CAUSE, "declared_in": "docs/nowhere.md section 3"}],
+    )
     errors, _ = gate.check(reg, root)
     assert any("declared_in points at" in e for e in errors), errors
 
 
 def test_cell_fragment_must_exist_in_the_named_file(gate, tmp_path):
     """A #cell entry must name a cell the file actually contains."""
+
     def build(dirpath: Path, cell: str):
         (dirpath / "results").mkdir(parents=True, exist_ok=True)
         (dirpath / "results" / "in.json").write_text(
-            json.dumps({"cases": [{"id": "chal-513"}]}), encoding="utf-8")
+            json.dumps({"cases": [{"id": "chal-513"}]}), encoding="utf-8"
+        )
         reg = dirpath / "results" / "NONCITABLE.json"
-        reg.write_text(json.dumps({"schema_version": 1, "note": "n", "entries": [
-            {"path": "results/in.json#%s" % cell, "reason": RULE,
-             "declared_in": "this registry"}]}), encoding="utf-8")
+        reg.write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "note": "n",
+                    "entries": [
+                        {
+                            "path": "results/in.json#%s" % cell,
+                            "reason": RULE,
+                            "declared_in": "this registry",
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
         return reg, dirpath
 
     reg, root = build(tmp_path / "ok", "chal-513")
@@ -127,7 +165,8 @@ def test_counter_proof_a_document_citing_it_as_usable(gate, tmp_path):
     reg, root = _sandbox(
         tmp_path,
         [{"path": "results/x.json", "reason": CAUSE, "declared_in": "this registry"}],
-        docs={"REPORT.md": "Per results/x.json, the effect is valid evidence of X.\n"})
+        docs={"REPORT.md": "Per results/x.json, the effect is valid evidence of X.\n"},
+    )
     errors, _ = gate.check(reg, root)
     assert any("cites the non-citable path" in e for e in errors), errors
 
@@ -139,8 +178,11 @@ def test_a_document_mentioning_it_to_explain_exclusion_is_fine(gate, tmp_path):
     reg, root = _sandbox(
         tmp_path,
         [{"path": "results/x.json", "reason": CAUSE, "declared_in": "this registry"}],
-        docs={"REPORT.md": "results/x.json is registered in NONCITABLE.json because the "
-                          "endpoint failed; its totals are therefore not a measurement.\n"})
+        docs={
+            "REPORT.md": "results/x.json is registered in NONCITABLE.json because the "
+            "endpoint failed; its totals are therefore not a measurement.\n"
+        },
+    )
     errors, _ = gate.check(reg, root)
     assert errors == [], errors
 
@@ -175,9 +217,11 @@ def _git_repo(path: Path, ignore: str | None = None) -> Path:
     return path
 
 
-ABSENT_WHY = ("The declared target is a runtime dataset fetched at run time and never "
-              "committed, because its upstream licence forbids redistribution; only the "
-              "result JSON is shipped.")
+ABSENT_WHY = (
+    "The declared target is a runtime dataset fetched at run time and never "
+    "committed, because its upstream licence forbids redistribution; only the "
+    "result JSON is shipped."
+)
 REVIEWABLE = ["results/kept.json"]
 
 
@@ -186,14 +230,21 @@ def _absent_sandbox(tmp_path: Path, sub: str, *, ignore: str | None, entry_patch
     root = _git_repo(tmp_path / sub, ignore)
     (root / "results").mkdir(parents=True, exist_ok=True)
     (root / "results" / "kept.json").write_text("{}", encoding="utf-8")
-    entry = {"path": "results/inputs/gone.json#cell-1", "reason": RULE,
-             "declared_in": "this registry",
-             "locally_absent": {"why": ABSENT_WHY, "not_present_in": "any clone",
-                                "reviewable_from": list(REVIEWABLE)}}
+    entry = {
+        "path": "results/inputs/gone.json#cell-1",
+        "reason": RULE,
+        "declared_in": "this registry",
+        "locally_absent": {
+            "why": ABSENT_WHY,
+            "not_present_in": "any clone",
+            "reviewable_from": list(REVIEWABLE),
+        },
+    }
     entry.update(entry_patch)
     reg = root / "results" / "NONCITABLE.json"
-    reg.write_text(json.dumps({"schema_version": 2, "note": "n", "entries": [entry]}),
-                   encoding="utf-8")
+    reg.write_text(
+        json.dumps({"schema_version": 2, "note": "n", "entries": [entry]}), encoding="utf-8"
+    )
     return reg, root
 
 
@@ -202,8 +253,9 @@ def test_locally_absent_is_honoured_when_the_repository_ignores_the_target(gate,
     reg, root = _absent_sandbox(tmp_path, "ok", ignore="results/inputs/", entry_patch={})
     errors, notes = gate.check(reg, root)
     assert errors == [], errors
-    assert any("absent from this checkout by the repository's own ignore rule" in n
-               for n in notes), notes
+    assert any(
+        "absent from this checkout by the repository's own ignore rule" in n for n in notes
+    ), notes
 
 
 def test_counter_proof_locally_absent_is_not_honoured_without_an_ignore_rule(gate, tmp_path):
@@ -216,9 +268,17 @@ def test_counter_proof_locally_absent_is_not_honoured_without_an_ignore_rule(gat
 def test_counter_proof_locally_absent_needs_a_cause(gate, tmp_path):
     """An absent target needs a reason, exactly as a present one does."""
     reg, root = _absent_sandbox(
-        tmp_path, "nocause", ignore="results/inputs/",
-        entry_patch={"locally_absent": {"why": "it is not here", "not_present_in": "any clone",
-                                        "reviewable_from": list(REVIEWABLE)}})
+        tmp_path,
+        "nocause",
+        ignore="results/inputs/",
+        entry_patch={
+            "locally_absent": {
+                "why": "it is not here",
+                "not_present_in": "any clone",
+                "reviewable_from": list(REVIEWABLE),
+            }
+        },
+    )
     errors, _ = gate.check(reg, root)
     assert any("locally_absent.why does not state a cause" in e for e in errors), errors
 
@@ -226,9 +286,17 @@ def test_counter_proof_locally_absent_needs_a_cause(gate, tmp_path):
 def test_counter_proof_locally_absent_must_name_evidence_that_exists(gate, tmp_path):
     """The exclusion has to stay reviewable: evidence that is itself absent proves nothing."""
     reg, root = _absent_sandbox(
-        tmp_path, "noevidence", ignore="results/inputs/",
-        entry_patch={"locally_absent": {"why": ABSENT_WHY, "not_present_in": "any clone",
-                                        "reviewable_from": ["results/never-shipped.json"]}})
+        tmp_path,
+        "noevidence",
+        ignore="results/inputs/",
+        entry_patch={
+            "locally_absent": {
+                "why": ABSENT_WHY,
+                "not_present_in": "any clone",
+                "reviewable_from": ["results/never-shipped.json"],
+            }
+        },
+    )
     errors, _ = gate.check(reg, root)
     assert any("names no reviewable evidence" in e for e in errors), errors
 
@@ -236,9 +304,17 @@ def test_counter_proof_locally_absent_must_name_evidence_that_exists(gate, tmp_p
 def test_counter_proof_locally_absent_needs_reviewable_evidence_at_all(gate, tmp_path):
     """An empty reviewable_from is the same defect in a quieter form."""
     reg, root = _absent_sandbox(
-        tmp_path, "emptyevidence", ignore="results/inputs/",
-        entry_patch={"locally_absent": {"why": ABSENT_WHY, "not_present_in": "any clone",
-                                        "reviewable_from": []}})
+        tmp_path,
+        "emptyevidence",
+        ignore="results/inputs/",
+        entry_patch={
+            "locally_absent": {
+                "why": ABSENT_WHY,
+                "not_present_in": "any clone",
+                "reviewable_from": [],
+            }
+        },
+    )
     errors, _ = gate.check(reg, root)
     assert any("names no reviewable evidence" in e for e in errors), errors
 
@@ -251,9 +327,22 @@ def test_a_plainly_missing_path_is_still_an_error(gate, tmp_path):
     root = _git_repo(tmp_path / "plain", ignore="results/inputs/")
     (root / "results").mkdir(parents=True, exist_ok=True)
     reg = root / "results" / "NONCITABLE.json"
-    reg.write_text(json.dumps({"schema_version": 2, "note": "n", "entries": [
-        {"path": "results/inputs/gone.json#cell-1", "reason": RULE,
-         "declared_in": "this registry"}]}), encoding="utf-8")
+    reg.write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "note": "n",
+                "entries": [
+                    {
+                        "path": "results/inputs/gone.json#cell-1",
+                        "reason": RULE,
+                        "declared_in": "this registry",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
     errors, _ = gate.check(reg, root)
     assert any("declared target does not exist" in e for e in errors), errors
 
@@ -266,13 +355,16 @@ def test_git_ignored_fails_closed_outside_a_git_repo(tmp_path):
     assert mod.git_ignored(tmp_path, "results/x.json") is False
     assert mod.git_ignored(tmp_path, "results/never-created.json") is False
 
+
 # ---------------------------------------------------------------------------
 # scripts/transfer_subset.py: the subset figure must not be quotable as a trend.
 # ---------------------------------------------------------------------------
 
+
 def _subset():
     spec = importlib.util.spec_from_file_location(
-        "transfer_subset_under_test", ROOT / "scripts" / "transfer_subset.py")
+        "transfer_subset_under_test", ROOT / "scripts" / "transfer_subset.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -286,10 +378,14 @@ def _cell(passed, latency=3.0, error=None, parsed=1.0):
 
 
 def _incomplete(details):
-    return {"schema_version": 2, "INCOMPLETE": True,
-            "why": "transport failures present", "error_counts": {"TimeoutError": 2},
-            "meta": {"policies": ["step-calc", "cot-zero"], "n": len(details)},
-            "details": details}
+    return {
+        "schema_version": 2,
+        "INCOMPLETE": True,
+        "why": "transport failures present",
+        "error_counts": {"TimeoutError": 2},
+        "meta": {"policies": ["step-calc", "cot-zero"], "n": len(details)},
+        "details": details,
+    }
 
 
 def test_subset_reports_how_far_p_is_from_the_threshold():
@@ -300,8 +396,10 @@ def test_subset_reports_how_far_p_is_from_the_threshold():
         det["b%02d" % i] = {"step-calc": _cell(False), "cot-zero": _cell(True)}
     for i in range(16):
         det["w%02d" % i] = {"step-calc": _cell(True), "cot-zero": _cell(False)}
-    det["loop"] = {"step-calc": _cell(False, 0.0, "TimeoutError"),
-                   "cot-zero": _cell(False, 0.0, "TimeoutError")}
+    det["loop"] = {
+        "step-calc": _cell(False, 0.0, "TimeoutError"),
+        "cot-zero": _cell(False, 0.0, "TimeoutError"),
+    }
     rep = sub.subset_report(_incomplete(det), ["loop"], ("step-calc", "cot-zero"))
     assert rep["n_subset"] == 46
     assert rep["better"] == 30 and rep["worse"] == 16
@@ -312,9 +410,13 @@ def test_subset_reports_how_far_p_is_from_the_threshold():
 def test_counter_proof_subset_refuses_a_question_that_still_errors():
     """Dropping a DIFFERENT question must not launder the erroring one."""
     sub = _subset()
-    det = {"ok": {"step-calc": _cell(True), "cot-zero": _cell(True)},
-           "loop": {"step-calc": _cell(False, 0.0, "TimeoutError"),
-                    "cot-zero": _cell(False, 0.0, "TimeoutError")}}
+    det = {
+        "ok": {"step-calc": _cell(True), "cot-zero": _cell(True)},
+        "loop": {
+            "step-calc": _cell(False, 0.0, "TimeoutError"),
+            "cot-zero": _cell(False, 0.0, "TimeoutError"),
+        },
+    }
     with pytest.raises(SystemExit, match="still carry a transport error"):
         sub.subset_report(_incomplete(det), [], ("step-calc", "cot-zero"))
 
