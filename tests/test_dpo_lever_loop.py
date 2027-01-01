@@ -3,6 +3,7 @@
 verifier: 脚本产出 JSON 的字段断言 + 本地回执与云端回执逐字段对表 +
 RED→GREEN（build_report 未实现时 import 失败）。
 """
+
 from __future__ import annotations
 
 import sys
@@ -11,9 +12,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import pytest  # noqa: E402
+
 from scripts.run_dpo_lever_loop import (  # noqa: E402
+    ADAPTER,
     EXPECTED_SHA,
     build_report,
+)
+
+pytestmark = pytest.mark.skipif(
+    not (ADAPTER / "adapter_model.safetensors").exists(),
+    reason="DPO p2 adapter weights are cloud-only, not distributed in the repo",
 )
 
 
